@@ -1,0 +1,10 @@
+const router = require('express').Router();
+const { getStudioRecommendations, getMoodboards, createMoodboard, updateMoodboard, deleteMoodboard, submitConsultation } = require('../controllers/studioController');
+const { protect } = require('../middleware/authMiddleware');
+router.get('/recommendations', getStudioRecommendations);
+router.post('/consultations', submitConsultation);
+router.get('/moodboards', protect, getMoodboards);
+router.post('/moodboards', protect, createMoodboard);
+router.put('/moodboards/:id', protect, updateMoodboard);
+router.delete('/moodboards/:id', protect, deleteMoodboard);
+module.exports = router;

@@ -1,0 +1,14 @@
+const router = require('express').Router();
+const { getDashboardStats, createProduct, updateProduct, deleteProduct, getAllOrders, updateOrderStatus, getCustomers, getConsultations } = require('../controllers/adminController');
+const { protect, adminOnly } = require('../middleware/authMiddleware');
+const upload = require('../middleware/uploadMiddleware');
+router.use(protect, adminOnly);
+router.get('/stats', getDashboardStats);
+router.post('/products', upload.array('images', 5), createProduct);
+router.put('/products/:id', upload.array('images', 5), updateProduct);
+router.delete('/products/:id', deleteProduct);
+router.get('/orders', getAllOrders);
+router.put('/orders/:id/status', updateOrderStatus);
+router.get('/customers', getCustomers);
+router.get('/consultations', getConsultations);
+module.exports = router;
